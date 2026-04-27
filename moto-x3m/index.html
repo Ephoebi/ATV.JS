@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Moto X3M - Jogo de Moto</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Main Menu -->
+        <div id="menu-screen" class="screen">
+            <div class="menu-content">
+                <h1 class="game-title">MOTO X3M</h1>
+                <p class="subtitle">Corrida de Moto Radical</p>
+                <button id="play-btn" class="btn btn-play">JOGAR</button>
+                <div class="controls-info">
+                    <p><kbd>&uarr;</kbd> / <kbd>W</kbd> Acelerar</p>
+                    <p><kbd>&darr;</kbd> / <kbd>S</kbd> Frear</p>
+                    <p><kbd>&larr;</kbd> / <kbd>A</kbd> Inclinar Tras</p>
+                    <p><kbd>&rarr;</kbd> / <kbd>D</kbd> Inclinar Frente</p>
+                    <p><kbd>R</kbd> Reiniciar</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level Select -->
+        <div id="level-screen" class="screen hidden">
+            <div class="menu-content">
+                <h2>ESCOLHA A FASE</h2>
+                <div id="level-grid" class="level-grid"></div>
+                <button id="back-menu-btn" class="btn btn-back">VOLTAR</button>
+            </div>
+        </div>
+
+        <!-- HUD -->
+        <div id="hud" class="hidden">
+            <div id="timer">00:00.00</div>
+            <div id="level-name">Fase 1</div>
+            <div id="flip-bonus" class="hidden">FLIP! -2s</div>
+        </div>
+
+        <!-- Level Complete -->
+        <div id="complete-screen" class="screen hidden">
+            <div class="menu-content">
+                <h2>FASE COMPLETA!</h2>
+                <div id="stars-display" class="stars"></div>
+                <p id="final-time" class="final-time"></p>
+                <p id="flip-count" class="flip-info"></p>
+                <button id="next-level-btn" class="btn btn-play">PROXIMA FASE</button>
+                <button id="retry-btn" class="btn btn-back">TENTAR NOVAMENTE</button>
+                <button id="levels-btn" class="btn btn-back">FASES</button>
+            </div>
+        </div>
+
+        <!-- Death Screen -->
+        <div id="death-screen" class="screen hidden">
+            <div class="menu-content death-content">
+                <h2>VOCE CAIU!</h2>
+                <p>Pressione <kbd>R</kbd> ou toque para reiniciar</p>
+            </div>
+        </div>
+
+        <!-- Mobile Controls -->
+        <div id="mobile-controls" class="hidden">
+            <div class="mobile-btn" id="btn-left">&larr;</div>
+            <div class="mobile-btn" id="btn-accel">&uarr;</div>
+            <div class="mobile-btn" id="btn-brake">&darr;</div>
+            <div class="mobile-btn" id="btn-right">&rarr;</div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
