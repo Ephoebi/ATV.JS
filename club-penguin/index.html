@@ -60,7 +60,7 @@
   <div id="shopPanel" class="panel-overlay">
     <div class="panel-header">
       <span class="panel-title">Loja</span>
-      <button class="panel-close" onclick="document.getElementById('shopPanel').style.display='none'">&times;</button>
+      <button class="panel-close" onclick="Game.toggleShop()">&times;</button>
     </div>
     <div id="shopList"></div>
   </div>
@@ -69,7 +69,7 @@
   <div id="inventoryPanel" class="panel-overlay">
     <div class="panel-header">
       <span class="panel-title">Mochila</span>
-      <button class="panel-close" onclick="document.getElementById('inventoryPanel').style.display='none'">&times;</button>
+      <button class="panel-close" onclick="Game.toggleInventory()">&times;</button>
     </div>
     <div id="inventoryList"></div>
   </div>
@@ -78,7 +78,7 @@
   <div id="mapPanel" class="panel-overlay">
     <div class="panel-header">
       <span class="panel-title">Mapa da Ilha</span>
-      <button class="panel-close" onclick="document.getElementById('mapPanel').style.display='none'">&times;</button>
+      <button class="panel-close" onclick="Game.toggleMap()">&times;</button>
     </div>
     <canvas id="mapCanvas" width="300" height="250"></canvas>
     <p style="text-align:center;font-size:11px;color:#95a5a6;margin-top:8px">Clique em uma sala para ir</p>
@@ -88,7 +88,7 @@
   <div id="miniGamePanel" class="panel-overlay" style="min-width:420px;max-width:480px">
     <div class="panel-header">
       <span class="panel-title" id="miniGameTitle">Mini Game</span>
-      <button class="panel-close" onclick="document.getElementById('miniGamePanel').style.display='none'">&times;</button>
+      <button class="panel-close" onclick="Game.closeMiniGame()">&times;</button>
     </div>
     <div id="miniGameContent"></div>
   </div>

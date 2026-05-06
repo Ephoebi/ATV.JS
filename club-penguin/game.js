@@ -527,8 +527,15 @@ const Game = (() => {
   }
 
   function closeMiniGame() {
+    if (state.miniGameState.timerId) {
+      clearInterval(state.miniGameState.timerId);
+    }
+    if (state.miniGameState.animId) {
+      cancelAnimationFrame(state.miniGameState.animId);
+    }
     state.showMiniGame = false;
     state.miniGameType = null;
+    state.miniGameState = {};
     document.getElementById('miniGamePanel').style.display = 'none';
     document.getElementById('miniGameContent').innerHTML = '';
   }
@@ -581,6 +588,7 @@ const Game = (() => {
       if (timer <= 0) {
         clearInterval(timerInt);
         cancelAnimationFrame(fishAnim);
+        state.miniGameState = {};
         const coins = score * 5;
         state.player.coins += coins;
         updateRoomLabel();
@@ -589,8 +597,11 @@ const Game = (() => {
       }
     }, 1000);
 
+    state.miniGameState.timerId = timerInt;
+
     let fishAnim;
     function drawFish() {
+      state.miniGameState.animId = fishAnim;
       fctx.fillStyle = '#1a5276';
       fctx.fillRect(0, 0, 400, 300);
 
@@ -1468,7 +1479,7 @@ const Game = (() => {
     // Ice blocks
     c.strokeStyle = 'rgba(189,195,199,0.5)';
     c.lineWidth = 1;
-    for (let angle = Math.PI; angle < 0; angle += 0.3) {
+    for (let angle = Math.PI; angle > 0; angle -= 0.3) {
       const rx = x + 40 + Math.cos(angle) * 40;
       const ry = y + 50 + Math.sin(angle) * 40;
       c.beginPath();
@@ -1486,7 +1497,7 @@ const Game = (() => {
     return `rgb(${r},${g},${b})`;
   }
 
-  return { init };
+  return { init, closeMiniGame, toggleShop, toggleInventory, toggleMap };
 })();
 
 window.addEventListener('DOMContentLoaded', Game.init);
