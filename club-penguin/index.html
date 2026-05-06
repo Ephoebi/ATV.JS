@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Club Penguin JS</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>🐧</text></svg>">
+</head>
+<body>
+
+  <!-- Start Screen -->
+  <div id="startScreen">
+    <h1 class="start-title">Club Penguin JS</h1>
+    <p class="start-subtitle">Explore a ilha, jogue mini-games e divirta-se!</p>
+    <div class="start-box">
+      <label for="nameInput">Nome do seu Pinguim:</label>
+      <input type="text" id="nameInput" placeholder="Digite seu nome..." maxlength="15" autocomplete="off">
+
+      <label>Cor do Pinguim:</label>
+      <div id="colorGrid"></div>
+
+      <canvas id="previewCanvas" width="120" height="140"></canvas>
+
+      <button id="startBtn">JOGAR</button>
+    </div>
+  </div>
+
+  <!-- Game UI -->
+  <div id="gameUI">
+    <!-- Header -->
+    <div class="game-header">
+      <div class="room-info">
+        <span id="roomName">Cidade</span>
+        <span class="coin-display">Moedas: <span id="coinCount">100</span></span>
+      </div>
+      <div class="header-btns">
+        <button class="header-btn" id="shopBtn">Loja</button>
+        <button class="header-btn" id="inventoryBtn">Mochila</button>
+        <button class="header-btn" id="mapBtn">Mapa</button>
+      </div>
+    </div>
+
+    <!-- Canvas -->
+    <canvas id="gameCanvas" width="800" height="500"></canvas>
+
+    <!-- Chat -->
+    <div class="chat-container">
+      <div id="chatMessages"></div>
+      <div class="chat-input-row">
+        <input type="text" id="chatInput" placeholder="Digite uma mensagem... (Enter para enviar)" maxlength="100" autocomplete="off">
+        <button id="chatSendBtn">Enviar</button>
+      </div>
+    </div>
+
+    <p class="controls-hint">WASD ou Setas para mover | Clique para andar | Clique nos NPCs para interagir</p>
+  </div>
+
+  <!-- Shop Panel -->
+  <div id="shopPanel" class="panel-overlay">
+    <div class="panel-header">
+      <span class="panel-title">Loja</span>
+      <button class="panel-close" onclick="Game.toggleShop()">&times;</button>
+    </div>
+    <div id="shopList"></div>
+  </div>
+
+  <!-- Inventory Panel -->
+  <div id="inventoryPanel" class="panel-overlay">
+    <div class="panel-header">
+      <span class="panel-title">Mochila</span>
+      <button class="panel-close" onclick="Game.toggleInventory()">&times;</button>
+    </div>
+    <div id="inventoryList"></div>
+  </div>
+
+  <!-- Map Panel -->
+  <div id="mapPanel" class="panel-overlay">
+    <div class="panel-header">
+      <span class="panel-title">Mapa da Ilha</span>
+      <button class="panel-close" onclick="Game.toggleMap()">&times;</button>
+    </div>
+    <canvas id="mapCanvas" width="300" height="250"></canvas>
+    <p style="text-align:center;font-size:11px;color:#95a5a6;margin-top:8px">Clique em uma sala para ir</p>
+  </div>
+
+  <!-- Mini Game Panel -->
+  <div id="miniGamePanel" class="panel-overlay" style="min-width:420px;max-width:480px">
+    <div class="panel-header">
+      <span class="panel-title" id="miniGameTitle">Mini Game</span>
+      <button class="panel-close" onclick="Game.closeMiniGame()">&times;</button>
+    </div>
+    <div id="miniGameContent"></div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
